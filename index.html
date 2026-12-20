@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>창가의 고양이</title>
+<meta name="claude:search" content="밤 창가에 앉은 주황색 줄무늬 고양이를 그린 일러스트 웹 페이지입니다. 고양이를 누르면 말풍선으로 야옹하고 쓰다듬은 횟수가 올라갑니다. 고양이의 하루 일과 막대와 고양이 상식 카드가 이어지며, 짙은 청록 밤하늘에 달빛 노랑과 주황을 쓴 포스터풍 반려묘 소개 사이트입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#10313a;--deep:#0b242b;--ink:#f6efe2;--soft:#b9cfcf;--cat:#f08a24;--moon:#ffd166;--line:#1d4a55}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.05;margin:0;word-break:keep-all}
+p{word-break:keep-all}
+a{color:inherit}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{background:var(--deep);padding-block:14px}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.logo{font-size:24px;color:var(--moon);text-decoration:none}
+nav ul{display:flex;gap:6px 20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--soft);padding:10px 2px;display:inline-block}
+nav ul a:hover{color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.5vw,52px);color:var(--ink)}
+.hero p{color:var(--soft);max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+button{font:inherit;font-size:17px;min-height:44px;padding:10px 22px;border-radius:999px;border:0;background:var(--cat);color:#1b1006;cursor:pointer;font-weight:700}
+button:hover{background:#ff9d3d}
+button:focus-visible,a:focus-visible{outline:3px solid var(--moon);outline-offset:3px}
+.count{color:var(--moon);font-size:16px}
+.scene{position:relative}
+.scene svg{width:100%;height:auto;display:block;cursor:pointer}
+.bubble{position:absolute;left:52%;top:6%;background:var(--ink);color:#1b1006;padding:8px 16px;border-radius:18px;font-family:Jua,sans-serif;font-size:clamp(17px,2.4vw,24px);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.bubble.on{opacity:1;transform:none}
+.bubble::after{content:"";position:absolute;left:24px;bottom:-10px;border:10px solid transparent;border-top-color:var(--ink);border-bottom:0}
+#tail{transform-origin:318px 352px;animation:sway 3.2s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes sway{50%{transform:rotate(-9deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.twinkle{animation:tw 2.6s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.3}}
+@media(prefers-reduced-motion:reduce){#tail,.eye,.twinkle{animation:none}html{scroll-behavior:auto}.bubble{transition:none}}
+section h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+.lead{color:var(--soft);max-width:40em;margin:0 0 28px}
+.about{background:var(--cat);color:#1f1205}
+.about .lead{color:#3a2208}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:start}
+.card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#1f1205;border-radius:18px;overflow:hidden}
+.card div{background:#ffb066;padding:16px 18px}
+.card b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:28px;line-height:1.1}
+.card span{font-size:15px}
+.note{font-size:14px;opacity:.8;margin-top:12px}
+.rows{display:grid;gap:14px;max-width:900px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:14px;align-items:center}
+.bar{height:30px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--moon);border-radius:8px}
+.row:first-child .bar i{background:var(--cat)}
+.row em{font-style:normal;text-align:end;color:var(--moon);font-family:Jua,sans-serif;font-size:20px}
+.facts{background:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.fact{background:var(--bg);border-radius:18px;padding:22px}
+.fact b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:clamp(34px,4vw,46px);color:var(--moon);line-height:1}
+.fact h3{font-size:22px;margin:12px 0 6px}
+.fact p{margin:0;color:var(--soft);font-size:16px}
+footer{background:#071a1f;color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:760px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:5.5em minmax(0,1fr) 3em;gap:10px}}
+</style>
+</head>
+<body>
+<nav class="band" aria-label="주 메뉴"><div class="wrap">
+  <a class="logo" href="#top">창가의 고양이</a>
+  <ul><li><a href="#about">모모 소개</a></li><li><a href="#day">하루 일과</a></li><li><a href="#facts">고양이 상식</a></li></ul>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>달이 뜨면 창가에 앉는 고양이, 모모</h1>
+    <p>밤마다 창턱에 올라 지붕 너머를 바라보는 주황 줄무늬 고양이입니다. 그림 속 모모를 눌러 쓰다듬어 보세요.</p>
+    <div class="btns">
+      <button id="pet" type="button">쓰다듬기</button>
+      <span class="count" id="count" aria-live="polite">아직 아무도 쓰다듬지 않았어요</span>
+    </div>
+  </div>
+  <div class="scene">
+    <div class="bubble" id="bubble">야옹</div>
+    <svg id="cat" viewBox="0 0 480 440" role="img" aria-label="밤하늘과 지붕이 보이는 창턱에 앉은 주황색 줄무늬 고양이와 화분">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a40"/><stop offset="1" stop-color="#2d6670"/></linearGradient>
+        <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa64a"/><stop offset="1" stop-color="#e2761a"/></linearGradient>
+        <clipPath id="win"><rect x="40" y="20" width="400" height="330" rx="14"/></clipPath>
+        <clipPath id="bodyc"><path d="M168 360 C150 290 170 222 240 214 C310 222 330 290 312 360 Z"/></clipPath>
+        <clipPath id="headc"><circle cx="240" cy="178" r="62"/></clipPath>
+      </defs>
+      <rect x="22" y="4" width="436" height="368" rx="22" fill="#5b3a26"/>
+      <g clip-path="url(#win)">
+        <rect x="40" y="20" width="400" height="330" fill="url(#sky)"/>
+        <circle cx="370" cy="84" r="34" fill="#ffd166"/>
+        <circle cx="384" cy="76" r="30" fill="#0d2a40" opacity=".9"/>
+        <g fill="#fff6d8">
+          <circle class="twinkle" cx="90" cy="60" r="2.4"/><circle cx="150" cy="96" r="1.8"/><circle class="twinkle" cx="300" cy="46" r="2"/>
+          <circle cx="210" cy="40" r="1.6"/><circle class="twinkle" cx="420" cy="150" r="1.8"/><circle cx="70" cy="140" r="1.6"/>
+        </g>
+        <path d="M40 270 L80 236 L120 262 L120 240 L170 210 L220 244 L270 222 L320 250 L360 226 L440 260 L440 350 L40 350Z" fill="#3f7c86" opacity=".55"/>
+        <path d="M40 300 L60 300 L60 262 L110 262 L110 284 L150 250 L200 284 L200 300 L290 300 L290 270 L340 270 L340 252 L380 252 L380 290 L440 290 L440 350 L40 350Z" fill="#1c4652"/>
+        <g fill="#ffd166"><rect x="76" y="276" width="12" height="14" rx="2"/><rect x="304" y="282" width="12" height="12" rx="2"/><rect x="352" y="264" width="10" height="12" rx="2"/></g>
+      </g>
+      <rect x="236" y="20" width="8" height="330" fill="#5b3a26"/>
+      <rect x="40" y="180" width="400" height="7" fill="#5b3a26"/>
+      <rect x="8" y="350" width="464" height="34" rx="8" fill="#7a5034"/>
+      <rect x="8" y="350" width="464" height="8" rx="4" fill="#9a6a47"/>
+      <ellipse cx="240" cy="364" rx="98" ry="9" fill="#3d2618" opacity=".7"/>
+      <g id="plant">
+        <ellipse cx="400" cy="362" rx="34" ry="6" fill="#3d2618" opacity=".7"/>
+        <path d="M398 300 C380 270 360 262 350 240 C372 246 392 266 400 296Z" fill="#3e9a5c"/>
+        <path d="M402 300 C410 262 430 246 448 236 C444 262 424 282 404 300Z" fill="#2f7d49"/>
+        <path d="M400 302 C396 270 400 244 410 222 C418 250 412 276 402 302Z" fill="#4fb36d"/>
+        <path d="M374 300 L426 300 L418 358 L382 358Z" fill="#c75d3a"/>
+        <path d="M374 300 L392 300 L390 358 L382 358Z" fill="#9c4329"/>
+        <rect x="370" y="294" width="60" height="12" rx="4" fill="#dd7450"/>
+      </g>
+      <g id="tail"><path d="M300 350 C350 352 370 320 352 290 C346 280 356 272 364 282 C388 318 362 368 300 364Z" fill="url(#fur)"/><path d="M354 296 C350 288 354 280 362 284" stroke="#b85a12" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+      <path d="M168 360 C150 290 170 222 240 214 C310 222 330 290 312 360 Z" fill="url(#fur)"/>
+      <g clip-path="url(#bodyc)">
+        <path d="M150 210 L214 210 C190 260 186 310 204 370 L150 370Z" fill="#c9650f" opacity=".55"/>
+        <g stroke="#b85a12" stroke-width="9" stroke-linecap="round" fill="none">
+          <path d="M178 262 C196 268 206 266 214 258"/><path d="M172 296 C192 304 206 302 216 294"/><path d="M302 262 C286 268 276 266 268 258"/><path d="M308 296 C288 304 274 302 264 294"/>
+        </g>
+        <path d="M212 250 C224 300 256 300 268 250 C262 300 254 340 240 348 C226 340 218 300 212 250Z" fill="#ffe2bf"/>
+      </g>
+      <ellipse cx="212" cy="356" rx="22" ry="12" fill="#ffd2a1"/><ellipse cx="268" cy="356" rx="22" ry="12" fill="#ffd2a1"/>
+      <path d="M190 140 L182 84 C200 92 214 106 222 122Z" fill="#e57a1c"/><path d="M193 132 L189 98 C199 104 207 112 212 122Z" fill="#ffb3a7"/>
+      <path d="M290 140 L298 84 C280 92 266 106 258 122Z" fill="#f59a3c"/><path d="M287 132 L291 98 C281 104 273 112 268 122Z" fill="#ffb3a7"/>
+      <circle cx="240" cy="178" r="62" fill="url(#fur)"/>
+      <g clip-path="url(#headc)">
+        <path d="M170 110 C196 140 200 200 222 250 L170 250Z" fill="#c9650f" opacity=".45"/>
+        <g stroke="#b85a12" stroke-width="8" stroke-linecap="round" fill="none"><path d="M240 120 L240 140"/><path d="M224 122 L228 140"/><path d="M256 122 L252 140"/></g>
+        <ellipse cx="240" cy="210" rx="34" ry="24" fill="#ffe2bf"/>
+      </g>
+      <g class="eye"><ellipse cx="216" cy="176" rx="11" ry="13" fill="#ffe066"/><ellipse cx="216" cy="177" rx="4" ry="10" fill="#1b1006"/><circle cx="219" cy="171" r="2.6" fill="#fff"/></g>
+      <g class="eye"><ellipse cx="264" cy="176" rx="11" ry="13" fill="#ffe066"/><ellipse cx="264" cy="177" rx="4" ry="10" fill="#1b1006"/><circle cx="267" cy="171" r="2.6" fill="#fff"/></g>
+      <path d="M233 198 L247 198 L240 207Z" fill="#e8707a"/>
+      <path d="M240 207 C238 214 230 216 226 212 M240 207 C242 214 250 216 254 212" stroke="#5a2c10" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <g stroke="#fff6e6" stroke-width="2" stroke-linecap="round" opacity=".85"><path d="M206 204 L160 196"/><path d="M206 210 L162 214"/><path d="M274 204 L320 196"/><path d="M274 210 L318 214"/></g>
+      <ellipse id="blushL" cx="204" cy="200" rx="9" ry="5" fill="#ff8a8a" opacity="0"/><ellipse id="blushR" cx="276" cy="200" rx="9" ry="5" fill="#ff8a8a" opacity="0"/>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band about" id="about"><div class="wrap">
+  <div>
+    <h2>모모를 소개합니다</h2>
+    <p class="lead">낮에는 햇볕 든 이불 위에서 자고, 밤이 되면 창가로 출근합니다. 낯선 사람에게는 꼬리만 보여 주지만, 간식 봉지 소리에는 누구보다 빨리 나타납니다.</p>
+  </div>
+  <div>
+    <div class="card" id="profile"></div>
+    <p class="note">모모와 프로필은 예시로 만든 내용입니다.</p>
+  </div>
+</div></section>
+
+<section class="band" id="day"><div class="wrap">
+  <h2>모모의 하루 24시간</h2>
+  <p class="lead">하루의 절반 넘게 잡니다. 남는 시간은 대부분 창밖 구경과 털 고르기에 씁니다.</p>
+  <div class="rows" id="rows"></div>
+  <p class="note">시간 배분은 예시입니다.</p>
+</div></section>
+
+<section class="band facts" id="facts"><div class="wrap">
+  <h2>알아 두면 좋은 고양이 상식</h2>
+  <p class="lead">함께 사는 고양이를 조금 더 이해하는 데 도움이 되는 사실들입니다. 숫자는 개체마다 차이가 있는 대략적인 값입니다.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>창가의 고양이 · 모모의 작은 홈페이지</span>
+  <a href="#top">맨 위로</a>
+</div></footer>
+
+<script>
+{
+  const profile = [["2살", "나이"], ["4.2kg", "몸무게"], ["주황 줄무늬", "털색"], ["참치 간식", "좋아하는 것"], ["청소기", "싫어하는 것"], ["창가", "최애 장소"]];
+  const day = [["잠", 14], ["창밖 구경", 4], ["털 고르기", 3], ["놀이", 2], ["식사·간식", 1]];
+  const facts = [
+    ["약 12~16시간", "하루 수면 시간", "고양이는 하루 대부분을 자거나 졸며 보냅니다. 새벽과 해 질 녘에 가장 활발합니다."],
+    ["약 24가닥", "양쪽 수염 개수", "수염은 공기 흐름과 좁은 틈의 너비를 느끼는 감각 기관이라 자르면 안 됩니다."],
+    ["약 25~150Hz", "골골송 주파수", "편안할 때뿐 아니라 아프거나 불안할 때도 골골거릴 수 있습니다."],
+    ["0", "느끼는 단맛", "단맛 수용체 유전자가 작동하지 않아 고양이는 단맛을 거의 느끼지 못합니다."]
+  ];
+  const lines = ["야옹", "골골골…", "간식은?", "조금만 더", "냐앙"];
+  const $ = id => document.getElementById(id);
+  $("profile").innerHTML = profile.map(([v, k]) => `<div><b>${v}</b><span>${k}</span></div>`).join("");
+  $("rows").innerHTML = day.map(([k, h]) => `<div class="row"><span>${k}</span><div class="bar"><i style="width:${h / 14 * 100}%"></i></div><em>${h}시간</em></div>`).join("");
+  $("grid").innerHTML = facts.map(([n, t, d]) => `<div class="fact"><b>${n}</b><h3>${t}</h3><p>${d}</p></div>`).join("");
+
+  let state = { pets: 0 };
+  let timer = null;
+  const show = () => {
+    $("count").textContent = state.pets ? `모모를 ${state.pets}번 쓰다듬었어요` : "아직 아무도 쓰다듬지 않았어요";
+    const blush = state.pets ? "1" : "0";
+    $("blushL").setAttribute("opacity", blush);
+    $("blushR").setAttribute("opacity", blush);
+  };
+  const pet = () => {
+    state.pets += 1;
+    const b = $("bubble");
+    b.textContent = lines[(state.pets - 1) % lines.length];
+    b.classList.add("on");
+    clearTimeout(timer);
+    timer = setTimeout(() => b.classList.remove("on"), 1400);
+    show();
+  };
+  $("pet").addEventListener("click", pet);
+  $("cat").addEventListener("click", pet);
+  window.claude?.hot?.snapshot(() => state);
+  const start = d => { if (d && typeof d.pets === "number") state.pets = d.pets; show(); };
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
